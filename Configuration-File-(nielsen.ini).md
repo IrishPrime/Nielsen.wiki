@@ -69,7 +69,7 @@ This section is used to replace series names with user specified preferences. Re
 ```
 [Options]
 User = irish
-Group = irish
+Group = sambashare
 Mode = 664
 LogLevel = DEBUG
 MediaPath = /srv/tv/
