@@ -1,1 +1,1 @@
-Welcome to the Nielsen wiki!
+Nielsen is a Python tool to help organize TV show files. It changes the owner, the group, renames them, and organizes them.
