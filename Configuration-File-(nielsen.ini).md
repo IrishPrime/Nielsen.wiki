@@ -3,6 +3,7 @@ While Nielsen can have all of its options provided on the command line and has s
 # File Locations
 - `~/.config/nielsen/nielsen.ini`
 - `/etc/xdg/nielsen/nielsen.ini`
+- `%APPDATA%\nielsen\nielsen.ini` (Windows)
 
 Nielsen uses [`pyxdg`](https://pypi.python.org/pypi/pyxdg) to find the configuration file. It will look in the listed locations in that order, loading the first one it finds.
 
@@ -11,18 +12,18 @@ The configuration file can also be specified on the command line with the `--con
 # Sections
 ## Options
 ### User
-The username the files should be owned by. Passed to `chown`.
+The username the files should be owned by. Passed to `chown`. This does nothing on Windows.
 
 *Command line option:* `--user <USER_NAME>` or `-u`
 
 ### Group
-The group the files should be owned by. Passed to `chown`.
+The group the files should be owned by. Passed to `chown`. This does nothing on Windows.
 
 *Command line option:* `--group <GROUP_NAME>` or `-g`
 
 ### Mode
 The octal representation of the permissions the file should be changed to. Passed to `chmod`.
-If you're unfamiliar with these permissions, [this site](http://permissions-calculator.org/decode/) may be helpful.
+If you're unfamiliar with these permissions, [this site](http://permissions-calculator.org/decode/) may be helpful. This does nothing on Windows.
 
 *Default:* 644
 
@@ -45,10 +46,10 @@ The root directory under which processed files will be organized. Directories wi
 
 `<MediaPath>/<SERIES_NAME>/Season <SEASON_NUMBER>/`
 
+*Note:* Be sure to escape slashes on Windows (`D:\\Videos\\TV`).
+
 ### OrganizeFiles
 Whether to organize the files under the `MediaPath`.
-
-If enabled, 
 
 This value can be one of:
 - True
