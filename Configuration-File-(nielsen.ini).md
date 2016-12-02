@@ -61,6 +61,17 @@ This value can be one of:
 
 Can be disabled with `--no-organize`.
 
+### DryRun
+Process the files without renaming them. Instead, print the would-be new filenames.
+
+This value can be one of:
+- True
+- False
+
+*Default:* False
+
+*Command line option:* `--dry-run` or `-n`
+
 ## Filters
 This section is used to replace series names with user specified preferences. Replacements can be configured by adding options in the form of:
 
