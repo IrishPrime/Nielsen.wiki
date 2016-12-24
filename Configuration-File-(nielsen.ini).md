@@ -1,29 +1,40 @@
-While Nielsen can have all of its options provided on the command line and has some reasonable defaults, a configuration file is much simpler.
+While Nielsen can have all of its options provided on the command line and has
+some reasonable defaults, a configuration file is much simpler.
 
 # File Locations
-- `~/.config/nielsen/nielsen.ini`
 - `/etc/xdg/nielsen/nielsen.ini`
+- `/etc/nielsen/nielsen.ini`
+- `~/.config/nielsen/nielsen.ini`
 - `%APPDATA%\nielsen\nielsen.ini` (Windows)
 
-Nielsen uses [`pyxdg`](https://pypi.python.org/pypi/pyxdg) to find the configuration file. It will look in the listed locations in that order, loading the first one it finds.
+Nielsen will attempt to load files from the following locations in the order
+listed above. Any option set in a file that is loaded later will override any
+option set in a file loaded earlier, and a command line option will override
+any option from any file.
 
-The configuration file can also be specified on the command line with the `--config` (or `-c`) option.
+The configuration file can also be specified on the command line with the
+`--config` (or `-c`) option.
 
 # Sections
 ## Options
 ### User
-The username the files should be owned by. Passed to `chown`. This does nothing on Windows.
+The username the files should be owned by. Passed to `chown`. This does nothing
+on Windows.
 
 *Command line option:* `--user <USER_NAME>` or `-u`
 
 ### Group
-The group the files should be owned by. Passed to `chown`. This does nothing on Windows.
+The group the files should be owned by. Passed to `chown`. This does nothing on
+Windows.
 
 *Command line option:* `--group <GROUP_NAME>` or `-g`
 
 ### Mode
-The octal representation of the permissions the file should be changed to. Passed to `chmod`.
-If you're unfamiliar with these permissions, [this site](http://permissions-calculator.org/decode/) may be helpful. This does nothing on Windows.
+The octal representation of the permissions the file should be changed to.
+Passed to `chmod`.
+If you're unfamiliar with these permissions, [this
+site](http://permissions-calculator.org/decode/) may be helpful. This does
+nothing on Windows.
 
 *Default:* 644
 
