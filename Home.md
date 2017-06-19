@@ -15,7 +15,7 @@ directories tidy.
 
 # Requirements
 - `python3` ([Python.org](https://www.python.org/))
-- `omdb` ([PyPI](https://pypi.python.org/pypi/omdb/))
+- `requests` ([PyPI](https://pypi.python.org/pypi/requests/))
     - For fetching episode titles.
 
 # Installation
