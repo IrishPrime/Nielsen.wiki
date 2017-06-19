@@ -73,8 +73,8 @@ This value can be one of:
 
 Can be disabled with `--no-organize`.
 
-### IMDB
-Fetch episode titles from IMDB if no title found in the original filename.
+### FetchTitles
+Fetch episode titles from the web if no title found in the original filename.
 
 This value can be one of:
 - True
@@ -82,9 +82,9 @@ This value can be one of:
 
 *Default:* False
 
-*Command line option:* `--imdb` or `-i`
+*Command line option:* `--fetch` or `-f`
 
-Can be disabled with `--no-imdb`.
+Can be disabled with `--no-fetch`.
 
 ### DryRun
 Process the files without renaming them. Instead, print the would-be new filenames.
@@ -97,23 +97,31 @@ This value can be one of:
 
 *Command line option:* `--dry-run` or `-n`
 
+### ServiceURI
+The base URI of the web-service to be utilized for setting show IDs and fetching
+episode titles.
+
+This value can be anything that implements the TVmaze API.
+
+*Default:* `http://api.tvmaze.com/`
+
 ## Filters
 This section is used to replace series names with user specified preferences.
 Replacements can be configured by adding options in the form of:
 
 `poorly formatted series name = Preferred Series Name`
 
-## IMDB
-This section is used to ensure the proper IMDB entry is used when fetching
+## IDs
+This section is used to ensure the proper series ID is used when fetching
 episode titles. The series name is first run through the `Filters` section, and
-the result is used to match against an IMDB ID. Entries should be in the form of:
+the result is used to match against a TVmaze ID. Entries should be in the form of:
 
-`Preferred Series Name = <IMDB ID>`
+`Preferred Series Name = <TVmaze ID>`
 
-If an IMDB ID isn't found in the config, search results will be displayed and
-the user will be asked to select one. The ID will be added to the config for
-the remainder of the instance, but the config file itself will need to be
-updated manually.
+If an ID isn't found in the config, search results will be displayed and
+the user will be asked to select one. If only one search result is found, that
+result will be used without a prompt. If no result is found, episode titles will
+not be fetched.
 
 # Example File
 ```
@@ -124,6 +132,8 @@ Mode = 664
 LogLevel = DEBUG
 MediaPath = /srv/tv/
 OrganizeFiles = True
+FetchTitles = True
+ServiceURI = http://api.tvmaze.com/
 
 [Filters]
 Castle (2009) = Castle
@@ -138,16 +148,21 @@ Person Of Interest = Person of Interest
 The Flash (2014) = The Flash
 The Flash 2014 = The Flash
 
-[IMDB]
-Archer = tt1486217
-Arrow = tt2193021
-Castle = tt1219024
-Game of Thrones = tt0944947
-House = tt0412142
-Lucifer = tt4052886
-Preacher = tt5016504
-Supernatural = tt0460681
-The Flash = tt3107288
-Top Gear = tt1628033
-Westworld = tt0475784
+[IDs]
+Agents of SHIELD = 31
+American Gods = 3182
+Archer = 315
+Arrow = 4
+Castle = 68
+Dirk Gently's Holistic Detective Agency = 11405
+Game of Thrones = 82
+House = 118
+Legends of Tomorrow = 1851
+Legion = 6393
+Lucifer = 1859
+Preacher = 3144
+Supernatural = 19
+The flash = 13
+Top gear = 522
+Westworld = 1371
 ```
