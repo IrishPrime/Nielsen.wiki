@@ -131,18 +131,24 @@ Group = sambashare
 Mode = 664
 LogLevel = DEBUG
 MediaPath = /srv/tv/
-OrganizeFiles = True
+DryRun = False
 FetchTitles = True
+OrganizeFiles = True
 ServiceURI = http://api.tvmaze.com/
 
 [Filters]
+Archer (2009) = Archer
+Archer 2009 = Archer
 Castle (2009) = Castle
 DC's Legends of Tomorrow = Legends of Tomorrow
+DCs Legends of Tomorrow = Legends of Tomorrow
+Dirk Gentlys Holistic Detective Agency = Dirk Gently's Holistic Detective Agency
 Game Of Thrones = Game of Thrones
 It's Always Sunny In Philadelphia = It's Always Sunny in Philadelphia
 Its Always Sunny In Philadelphia = It's Always Sunny in Philadelphia
 Marvel's Agents of S.H.I.E.L.D. = Agents of SHIELD
 Marvel's Agents of SHIELD = Agents of SHIELD
+Agents of S.H.I.E.L.D. = Agents of SHIELD
 Mr Robot = Mr. Robot
 Person Of Interest = Person of Interest
 The Flash (2014) = The Flash
@@ -162,7 +168,7 @@ Legion = 6393
 Lucifer = 1859
 Preacher = 3144
 Supernatural = 19
-The flash = 13
-Top gear = 522
+The Flash = 13
+Top Gear = 522
 Westworld = 1371
 ```
