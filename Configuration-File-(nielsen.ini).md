@@ -162,12 +162,15 @@ not be fetched.
 User = irish
 Group = sambashare
 Mode = 664
+Interactive = True
 LogLevel = DEBUG
+LogFile = /var/log/nielsen.log
 MediaPath = /srv/tv/
 DryRun = False
 FetchTitles = True
 OrganizeFiles = True
 ServiceURI = http://api.tvmaze.com/
+Format = {series} -{season}.{episode}- {title}.{extension}
 
 [Filters]
 Archer (2009) = Archer
