@@ -40,6 +40,32 @@ nothing on Windows.
 
 *Command line option:* `--mode <MODE>` or `-m`
 
+### Format
+The format to use when naming files.
+
+Supports the following tokens:
+- `{series}`
+- `{season}`
+- `{episode}`
+- `{title}`
+- `{extension}`
+
+*Default:* `{series} -{season}.{episode}- {title}.{extension}`
+
+### Interactive
+Prompt the user as needed for things such as picking the correct series name
+from search results.
+
+This value can be one of:
+- True
+- False
+
+*Default:* True
+
+*Command line option:* `--interactive` or `-i`
+
+Can be disabled with `--no-interactive`.
+
 ### LogLevel
 Specifies how verbose the logging should be. This value can be one of:
 - `DEBUG`
@@ -52,11 +78,18 @@ Specifies how verbose the logging should be. This value can be one of:
 
 *Command line option:* `--log <LOG_LEVEL>` or `-l`
 
+### LogFile
+The location to which to write the log file.
+
+*Default:* `nielsen.log`
+
 ### MediaPath
 The root directory under which processed files will be organized. Directories
 will be created for the series and season.
 
 `<MediaPath>/<SERIES_NAME>/Season <SEASON_NUMBER>/`
+
+*Command line option:* `--path <MEDIA_PATH>` or `-p`
 
 *Note:* Be sure to escape slashes on Windows (`D:\\Videos\\TV`).
 
